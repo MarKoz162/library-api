@@ -6,7 +6,7 @@ class Borrowing < ApplicationRecord
   belongs_to :reader
 
   scope :active, -> { where(returned_at: nil) }
-  scope :due_on, ->(date) { where(due_at: date.all_day) }
+  scope :due_between, ->(first_day, last_day) { where(due_at: first_day.beginning_of_day..last_day.end_of_day) }
 
   before_validation :set_loan_dates, on: :create
 
